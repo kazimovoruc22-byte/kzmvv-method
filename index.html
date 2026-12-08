@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="az" class="dark" style="background-color:#09090b;color:#f4f4f5;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#09090b">
+  <title>KZMVV METHOD — TikTok 4K / 60fps Video Optimizasiya Mühərriki</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      background-color: #09090b !important;
+      color: #f4f4f5 !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+    .crimson-glow {
+      box-shadow: 0 0 35px -8px rgba(239, 68, 68, 0.35);
+    }
+    .card-surface {
+      background-color: #121215 !important;
+      border: 1px solid #27272a;
+    }
+    .side-tab {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+    video.hdr-preview-fix {
+      filter: contrast(1.16) saturate(1.24) brightness(1.03);
+      transition: filter 0.25s ease;
+    }
+    video.hdr-preview-fix.is-playing {
+      filter: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#09090b] text-zinc-100">
+
+  <!-- Sağ kənar düymə -->
+  <button onclick="openGuideModal()" class="fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] tracking-wider uppercase py-3.5 px-2 rounded-l-xl shadow-lg shadow-red-950/60 border-y border-l border-red-400/30 flex items-center gap-1.5 side-tab transition-all active:scale-95">
+    <span>YÜKLƏNMƏ QAYDASI</span>
+  </button>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#09090b]/95 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center shrink-0 shadow-md shadow-red-600/30">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="font-extrabold tracking-tight text-base sm:text-lg leading-none">
+            <span class="text-white">KZMVV</span> <span class="text-red-500">METHOD</span>
+          </div>
+          <p class="text-[10px] text-zinc-400 font-medium mt-0.5 truncate">TikTok 4K / 60fps Optimizasiya</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openCodeModal()" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 transition active:scale-95">
+          <span>Kod Daxil Et</span>
+        </button>
+        <button onclick="scrollToPackages('premium')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-bold text-white shadow-md shadow-red-600/25 transition active:scale-95">
+          Paket Al
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto w-full px-4 pt-6 pb-16 space-y-8">
+
+    <div class="text-center space-y-2">
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+        TikTok Keyfiyyət İtkisinin <span class="text-red-500">Qarşısını Alın</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-zinc-400 max-w-md mx-auto leading-relaxed">
+        Metodlardan birini seçin, paketinizi aktivləşdirin və itkisiz 4K / 60fps MP4 çıxarış əldə edin.
+      </p>
+    </div>
+
+    <!-- İş sahəsi -->
+    <section class="card-surface rounded-3xl p-4 sm:p-6 space-y-5 crimson-glow">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">KEYFİYYƏT REJİMİ SEÇİN</span>
+        <span id="statusBadge" class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400">
+          Status: Kilidli
+        </span>
+      </div>
+
+      <div class="space-y-2.5">
+        <div id="card-standard" onclick="handleMethodClick('standard')" class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 hover:border-zinc-700 cursor-pointer transition flex items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-sm sm:text-base text-white">1080p 60fps</div>
+            <div class="text-xs text-zinc-400 mt-0.5">Standard Edition • 8 AZN / ay</div>
+          </div>
+          <span id="badge-standard" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-red-950/60 text-red-400 border border-red-900/60 shrink-0">Kilidli • 8 AZN</span>
+        </div>
+
+        <div id="card-weekly" onclick="handleMethodClick('weekly')" class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 hover:border-zinc-700 cursor-pointer transition flex items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-sm sm:text-base text-white">4K 60fps</div>
+            <div class="text-xs text-zinc-400 mt-0.5">Həftəlik Paket • 7 AZN / həftə</div>
+          </div>
+          <span id="badge-weekly" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-red-950/60 text-red-400 border border-red-900/60 shrink-0">Kilidli • 7 AZN</span>
+        </div>
+
+        <div id="card-premium" onclick="handleMethodClick('premium')" class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 hover:border-zinc-700 cursor-pointer transition flex items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-sm sm:text-base text-white">4K 60fps</div>
+            <div class="text-xs text-zinc-400 mt-0.5">Premium Edition • 15 AZN / ay</div>
+          </div>
+          <span id="badge-premium" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-red-950/60 text-red-400 border border-red-900/60 shrink-0">Kilidli • 15 AZN</span>
+        </div>
+      </div>
+
+      <!-- Upload zone -->
+      <div id="dropZone" class="border-2 border-dashed border-zinc-800 rounded-2xl p-6 text-center space-y-3 bg-zinc-950/60">
+        <input type="file" id="videoInput" accept="video/mp4,video/quicktime,video/*" class="hidden" onchange="handleFileSelect(event)">
+
+        <div id="uploadPrompt" class="space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto text-red-500">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-bold text-sm sm:text-base text-white">Videonu bura seçin</p>
+            <p id="uploadSubtext" class="text-xs text-zinc-400 mt-1">MP4, MOV • Aktiv paket tələb olunur</p>
+          </div>
+          <button onclick="triggerFileSelect()" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-red-600/25 transition active:scale-95">
+            Fayl Seçin
+          </button>
+        </div>
+
+        <div id="fileSelectedBox" class="hidden text-left space-y-4">
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-zinc-900 border border-zinc-800">
+            <div class="min-w-0">
+              <div id="fileNameDisplay" class="font-mono text-xs sm:text-sm font-bold text-white truncate">video.mp4</div>
+              <div id="fileMetaDisplay" class="font-mono text-[11px] text-zinc-400 mt-0.5">0 MB</div>
+            </div>
+            <button onclick="resetFile()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 shrink-0">Dəyiş</button>
+          </div>
+
+          <div id="sourceInfoBox" class="hidden p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-mono text-zinc-300 space-y-1"></div>
+
+          <button id="startRenderBtn" onclick="startOptimization()" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-lg shadow-red-600/30 transition">
+            Videonu Optimizasiya Et
+          </button>
+
+          <div id="progressContainer" class="hidden space-y-2 p-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span id="progressLabel" class="text-zinc-300">Hazırlanır...</span>
+              <span id="progressPercent" class="font-mono text-red-500">0%</span>
+            </div>
+            <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+              <div id="progressBar" class="h-full bg-gradient-to-r from-red-600 to-red-400 transition-all duration-150" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div id="downloadContainer" class="hidden space-y-3 p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 text-center">
+            <div class="text-xs font-bold text-emerald-400">✓ Optimizasiya tamamlandı!</div>
+            <p id="patchSummaryText" class="text-[11px] text-zinc-300"></p>
+            <a id="downloadLink" download="kzmvv_optimized.mp4" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition">
+              Faylı Yadda Saxla (Files)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canlı Keyfiyyət Fərqi (Before / After Video Müqayisə) -->
+    <section class="card-surface rounded-3xl p-4 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-red-500">CANLI KEYFİYYƏT FƏRQİ</div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Before / After Müqayisə</h2>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-semibold text-zinc-400">Sürüşdürün ↔</span>
+      </div>
+      <p class="text-xs text-zinc-400 leading-relaxed">
+        Xətti sağa-sola sürüşdürərək <span class="text-zinc-200 font-semibold">Adi TikTok Sıxılması (720p • 30 FPS)</span> ilə <span class="text-emerald-400 font-semibold">KZMVV Method (4K HDR • 60 FPS)</span> arasındakı fərqə baxın.
+      </p>
+
+      <div id="compareContainer" class="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-zinc-800 select-none touch-none bg-black">
+        <!-- Sağ tərəf: 4K 60fps HDR -->
+        <video id="demoVideoAfter" src="demo.mp4" autoplay loop muted playsinline class="hdr-preview-fix absolute inset-0 w-full h-full object-cover saturate-125 contrast-110"></video>
+        <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-emerald-500/95 text-black font-extrabold text-[10px] tracking-wide shadow">
+          4K HDR • 60 FPS
+        </span>
+
+        <!-- Sol tərəf: 720p 30fps -->
+        <div id="beforeLayer" class="absolute inset-0 overflow-hidden" style="width: 50%;">
+          <video id="demoVideoBefore" src="demo.mp4" autoplay loop muted playsinline class="h-full object-cover blur-[1.4px] saturate-50 brightness-90" style="width: 100vw; max-width: 540px;"></video>
+          <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/80 text-zinc-300 font-bold text-[10px] tracking-wide border border-zinc-700/70">
+            720p • 30 FPS
+          </span>
+        </div>
+
+        <!-- Mərkəz xətt -->
+        <div id="sliderLine" class="absolute top-0 bottom-0 w-0.5 bg-red-500 shadow-[0_0_12px_#ef4444] z-20" style="left: 50%;">
+          <div class="w-8 h-8 rounded-full bg-red-600 border-2 border-white/80 text-white flex items-center justify-center shadow-lg -translate-x-1/2 absolute top-1/2 -translate-y-1/2 text-xs font-extrabold">
+            ↔
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paketlər -->
+    <section id="packagesSection" class="space-y-4 pt-2">
+      <div class="text-center space-y-1.5">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-red-500">ABUNƏLİK PAKETLƏRİ</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Paketini Seç və Aktivləşdir</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3.5">
+        <!-- Standard -->
+        <div class="card-surface rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">STANDARD EDITION</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 font-mono text-xs text-zinc-300">1080p 60fps</span>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span class="text-3xl font-extrabold text-white">8 AZN</span>
+            <span class="text-xs text-zinc-400">/ ay</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-zinc-300">
+            <li>✓ 1080p 60fps Limitsiz Optimizasiya</li>
+            <li>✓ TikTok Bitrate və Rəng Qoruması</li>
+            <li class="text-zinc-500">✕ 4K Dəstəyi</li>
+          </ul>
+          <button onclick="selectPackageForPayment('Standard Edition (8 AZN / ay)')" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs sm:text-sm transition">Əldə Et — 8 AZN</button>
+        </div>
+
+        <!-- Weekly -->
+        <div class="card-surface rounded-2xl p-5 space-y-4 border-red-500/40">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-red-400">HƏFTƏLİK PAKET</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-red-950/60 border border-red-900/60 font-mono text-xs text-red-300">4K 60fps</span>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span class="text-3xl font-extrabold text-white">7 AZN</span>
+            <span class="text-xs text-zinc-400">/ 1 həftə</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-zinc-300">
+            <li>✓ 4K 60fps Ultra HD</li>
+            <li>✓ 1080p rejimi də açıqdır</li>
+            <li>✓ 7 Gün Limitsiz</li>
+          </ul>
+          <button onclick="selectPackageForPayment('Həftəlik Paket (7 AZN / həftə)')" class="w-full py-2.5 rounded-xl bg-red-600/90 hover:bg-red-500 text-white font-bold text-xs sm:text-sm transition">Əldə Et — 7 AZN</button>
+        </div>
+
+        <!-- Premium -->
+        <div class="card-surface rounded-2xl p-5 space-y-4 border-red-500 crimson-glow">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-red-500">PREMIUM EDITION</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-red-600 font-mono text-xs font-bold text-white">4K 60fps</span>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span class="text-3xl font-extrabold text-white">15 AZN</span>
+            <span class="text-xs text-zinc-400">/ ay</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-zinc-200">
+            <li>✓ 4K 60fps Maksimum Keyfiyyət</li>
+            <li>✓ Bütün rejimlər açıqdır</li>
+            <li>✓ 30 Gün Limitsiz</li>
+          </ul>
+          <button onclick="selectPackageForPayment('Premium Edition (15 AZN / ay)')" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-red-600/30 transition">Əldə Et — 15 AZN</button>
+        </div>
+      </div>
+
+      <!-- Ödəniş və Dəstək -->
+      <div id="paymentBox" class="card-surface rounded-2xl p-5 space-y-4 border-zinc-700">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-white">KARTLA ÖDƏNİŞ</span>
+          <span id="selectedPlanTag" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-950/70 text-red-400 border border-red-800/60">Premium Edition (15 AZN / ay)</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-mono text-sm sm:text-base font-bold text-white tracking-wider">4169 7388 4027 3548</div>
+            <div class="text-xs text-zinc-400 mt-0.5">Kart sahibi: <span class="text-zinc-200 font-semibold">Oruc.K</span></div>
+          </div>
+          <button onclick="copyCardNumber()" id="copyCardBtn" class="px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white shrink-0 transition">Kartı Kopyala</button>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs text-zinc-400">Ödəniş çekini göndərmək və ya dəstək xidməti üçün:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a href="https://wa.me/994509762927?text=Salam%2C%20Kzmvv%20Method%20üçün%20ödəniş%20çeki%20və%20dəstək%20ilə%20bağlı%20yazıram." target="_blank" class="py-3 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs text-center flex items-center justify-center gap-1.5 transition">
+              <span>WhatsApp: 050 976 29 27</span>
+            </a>
+            <a href="https://instagram.com/oruckzmvv" target="_blank" class="py-3 px-3 rounded-xl bg-pink-600/15 hover:bg-pink-600/25 border border-pink-500/40 text-pink-300 font-bold text-xs text-center flex items-center justify-center gap-1.5 transition">
+              <span>Instagram: @oruckzmvv</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-zinc-800/80 space-y-2">
+          <label class="text-xs font-semibold text-zinc-300 block">Aktivasiya Kodunu Daxil Edin:</label>
+          <div class="flex gap-2">
+            <input type="text" id="inlineCodeInput" placeholder="KZM-P30-XXXX" class="flex-1 bg-zinc-950 border border-zinc-700 focus:border-red-500 rounded-xl px-3.5 py-2.5 font-mono text-xs sm:text-sm text-white uppercase outline-none">
+            <button id="inlineActivateBtn" onclick="activateFromInput('inlineCodeInput', 'inlineActivateBtn')" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm shrink-0 transition">Aktiv Et</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-900 py-5 px-4">
+    <div class="max-w-xl mx-auto flex items-center justify-between text-[11px] text-zinc-500">
+      <span>© 2026 KZMVV METHOD • <a href="https://instagram.com/oruckzmvv" target="_blank" class="text-zinc-400 hover:text-white underline">@oruckzmvv</a></span>
+      <button onclick="openAdminModal()" class="px-2.5 py-1 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 transition">Admin</button>
+    </div>
+  </footer>
+
+  <!-- Kod Modal -->
+  <div id="codeModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-surface rounded-3xl max-w-sm w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base text-white">Aktivasiya Kodu</h3>
+        <button onclick="closeModal('codeModal')" class="text-zinc-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+      <input type="text" id="modalCodeInput" placeholder="KZM-P30-XXXX" class="w-full bg-zinc-950 border border-zinc-700 focus:border-red-500 rounded-xl px-3.5 py-2.5 font-mono text-sm text-white uppercase outline-none">
+      <button onclick="activateFromInput('modalCodeInput', 'modalActivateBtn')" id="modalActivateBtn" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm">Aktivləşdir</button>
+    </div>
+  </div>
+
+  <!-- Yüklənmə Qaydası Modal (Bitrate + MB + HDR qeydi ilə) -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-surface rounded-3xl max-w-md w-full p-5 space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base text-white">Yüklənmə Qaydası</h3>
+        <button onclick="closeModal('guideModal')" class="text-zinc-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+
+      <div class="text-xs text-zinc-300 space-y-4 leading-relaxed">
+        <!-- Mütləq HDR xəbərdarlığı -->
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/35 text-amber-300 text-[11px] font-semibold leading-relaxed">
+          ⚠️ VACİB QAYDA: VN Video Editor-dan eksport edərkən həm <span class="text-white font-bold">1080p</span>, həm də <span class="text-white font-bold">4K</span> bütün rejimlərdə <span class="text-white font-bold">HDR</span> seçimi həmişə <span class="text-emerald-400 font-bold">AÇIQ (ON)</span> olmalıdır!
+        </div>
+
+        <div>
+          <div class="font-bold text-red-400 mb-1.5">1. VN Export Bitrate və Meqabayt (MB) Ölçüləri</div>
+          <p class="text-zinc-400 mb-2">TikTok-un videonu sıxıb 720p-yə salmaması üçün fayl həcmi <strong class="text-white">50 MB-dan az</strong> qalmalıdır:</p>
+          
+          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-3">
+            <div>
+              <div class="flex items-center justify-between font-bold text-white text-xs mb-1">
+                <span>Standard rejim (1080p • 60 fps)</span>
+                <span class="text-emerald-400 font-mono">18 – 25 Mbps</span>
+              </div>
+              <ul class="text-[11px] text-zinc-400 space-y-1">
+                <li>• Resolution: <span class="text-zinc-200">1080 × 1920</span> | FPS: <span class="text-zinc-200">60 (Constant)</span></li>
+                <li>• Codec: <span class="text-zinc-200">H.265 (HEVC)</span> | HDR: <span class="text-emerald-400 font-semibold">Açıq</span></li>
+                <li>• Bitrate: <span class="text-white font-semibold">18 – 25 Mbps</span> (ideal: <span class="text-emerald-400">22 Mbps</span>)</li>
+                <li>• Fayl həcmi (MB): Maksimum <span class="text-amber-400 font-bold">50 MB</span> (~15–18 saniyəlik video 50 MB altında qalır)</li>
+              </ul>
+            </div>
+
+            <div class="border-t border-zinc-800 pt-3">
+              <div class="flex items-center justify-between font-bold text-white text-xs mb-1">
+                <span>4K rejim (4K • 60 / 120 fps)</span>
+                <span class="text-emerald-400 font-mono">28 – 45 Mbps</span>
+              </div>
+              <ul class="text-[11px] text-zinc-400 space-y-1">
+                <li>• Resolution: <span class="text-zinc-200">2160 × 3840</span> | FPS: <span class="text-zinc-200">60 və ya 120</span></li>
+                <li>• Codec: <span class="text-zinc-200">H.265 (HEVC)</span> | HDR: <span class="text-emerald-400 font-semibold">Açıq</span></li>
+                <li>• Bitrate (60 fps): <span class="text-white font-semibold">28 – 40 Mbps</span> (ideal: <span class="text-emerald-400">32–38 Mbps</span>)</li>
+                <li>• Bitrate (120 fps): <span class="text-white font-semibold">42 – 48 Mbps</span> (ideal: <span class="text-emerald-400">45 Mbps</span>)</li>
+                <li>• Fayl həcmi (MB): Mütləq <span class="text-amber-400 font-bold">50 MB-dan az</span> (~9–12 saniyəlik video 50 MB altında qalır; video uzundursa Mbps-i 25–28 aralığına salın)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-bold text-red-400 mb-1.5">2. Proqram və Yükləmə Qaydaları</div>
+          <ul class="text-zinc-400 space-y-1.5 text-[11px]">
+            <li>• <span class="text-zinc-200 font-semibold">VN Video Editor</span>-da yuxarıdakı ayarlar və <span class="text-emerald-400 font-semibold">HDR Açıq</span> halda eksport edin.</li>
+            <li>• Saytda optimizasiya etdikdən sonra hazır faylı Qalereyaya salmadan birbaşa <span class="text-zinc-200 font-semibold">Files / Downloads</span> qovluğuna yazın.</li>
+            <li>• Paylaşımı mobil tətbiqdən yox, brauzerdə (<span class="text-zinc-200 font-semibold">Microsoft Edge / Safari Desktop Site</span>) <span class="text-zinc-200">tiktok.com/tiktokstudio/upload</span> üzərindən edin.</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="font-bold text-red-400 mb-1.5">3. Saytda necə istifadə olunur?</div>
+          <ol class="text-zinc-400 space-y-1 list-decimal list-inside text-[11px]">
+            <li>Uyğun rejimi seçin (1080p və ya 4K)</li>
+            <li>VN-dən eksport etdiyiniz HDR videonu yükləyin</li>
+            <li>“Videonu Optimizasiya Et” düyməsinə basın</li>
+            <li>Hazır faylı Files qovluğuna endirib TikTok-a yükləyin</li>
+          </ol>
+        </div>
+      </div>
+
+      <button onclick="closeModal('guideModal')" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm transition">
+        Aydındır
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-surface rounded-3xl max-w-sm w-full p-5 space-y-4">
+      <div id="adminLoginView" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-base text-white">Admin Panel</h3>
+          <button onclick="closeModal('adminModal')" class="text-zinc-400 hover:text-white text-lg font-bold px-2">✕</button>
+        </div>
+        <input type="password" id="adminPassInput" placeholder="Şifrə" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+        <button onclick="checkAdminPass()" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm">Daxil ol</button>
+      </div>
+      <div id="adminGeneratorView" class="hidden space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-base text-white">Kod Generator</h3>
+          <button onclick="closeModal('adminModal')" class="text-zinc-400 hover:text-white text-lg font-bold px-2">✕</button>
+        </div>
+        <select id="adminPlanSelect" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white">
+          <option value="S30">Standard 30 gün</option>
+          <option value="W07">Həftəlik 7 gün</option>
+          <option value="P30">Premium 30 gün</option>
+        </select>
+        <button id="genCodeBtn" onclick="generateUniqueCode()" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm">Yeni Unikal Kod Yarat</button>
+        <div id="generatedCodeBox" class="hidden p-3 rounded-xl bg-zinc-950 border border-zinc-700">
+          <div id="generatedCodeText" class="font-mono text-sm text-emerald-400 break-all"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-semibold text-white shadow-xl max-w-[90vw] text-center"></div>
+
+  <script>
+    // ========== SUPABASE & BACKEND ==========
+    const BACKEND_URL = 'https://kzmvv-backend-2.onrender.com';
+    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let activeTier = null;
+    let selectedMethod = null;
+    let currentFile = null;
+    let sourceInfo = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3500);
+    }
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function openCodeModal() { openModal('codeModal'); }
+    function openGuideModal() { openModal('guideModal'); }
+    function openAdminModal() {
+      document.getElementById('adminLoginView').classList.remove('hidden');
+      document.getElementById('adminGeneratorView').classList.add('hidden');
+      openModal('adminModal');
+    }
+    function scrollToPackages(m) {
+      document.getElementById('packagesSection').scrollIntoView({ behavior: 'smooth' });
+    }
+    function selectPackageForPayment(name) {
+      document.getElementById('selectedPlanTag').textContent = name;
+      document.getElementById('paymentBox').scrollIntoView({ behavior: 'smooth' });
+    }
+    function copyCardNumber() {
+      navigator.clipboard.writeText('4169738840273548');
+      const btn = document.getElementById('copyCardBtn');
+      btn.textContent = 'Kopyalandı ✓';
+      setTimeout(() => btn.textContent = 'Kartı Kopyala', 2000);
+    }
+    function getDeviceId() {
+      let id = localStorage.getItem('kzmvv_device');
+      if (!id) {
+        id = 'dev_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem('kzmvv_device', id);
+      }
+      return id;
+    }
+
+    function checkAdminPass() {
+      if (document.getElementById('adminPassInput').value.trim() === 'oruc2026') {
+        document.getElementById('adminLoginView').classList.add('hidden');
+        document.getElementById('adminGeneratorView').classList.remove('hidden');
+      } else showToast('Şifrə yanlışdır!');
+    }
+
+    async function generateUniqueCode() {
+      const btn = document.getElementById('genCodeBtn');
+      const prefix = document.getElementById('adminPlanSelect').value;
+      const randPart = Math.random().toString(36).substring(2, 6).toUpperCase() + Math.floor(10 + Math.random() * 89);
+      const fullCode = `KZM-${prefix}-${randPart}`;
+      const tier = prefix === 'S30' ? 'standard' : (prefix === 'W07' ? 'weekly' : 'premium');
+      const days = prefix === 'W07' ? 7 : 30;
+
+      btn.disabled = true;
+      btn.textContent = 'Yazılır...';
+      const { error } = await db.from('activation_codes').insert([{ code: fullCode, tier, days, is_used: false }]);
+      btn.disabled = false;
+      btn.textContent = 'Yeni Unikal Kod Yarat';
+
+      if (error) return showToast('Xəta: ' + error.message);
+      document.getElementById('generatedCodeText').textContent = fullCode;
+      document.getElementById('generatedCodeBox').classList.remove('hidden');
+      showToast('Kod yaradıldı!');
+    }
+
+    async function activateFromInput(inputId, btnId) {
+      const code = document.getElementById(inputId).value.trim().toUpperCase();
+      if (!code) return showToast('Kodu yazın');
+      const btn = document.getElementById(btnId);
+      btn.disabled = true;
+      btn.textContent = 'Yoxlanılır...';
+
+      const deviceId = getDeviceId();
+      const { data, error } = await db.from('activation_codes').select('*').eq('code', code).maybeSingle();
+
+      if (error || !data) {
+        btn.disabled = false; btn.textContent = 'Aktiv Et';
+        return showToast('Yanlış kod!');
+      }
+      if (data.is_used && data.device_id !== deviceId) {
+        btn.disabled = false; btn.textContent = 'Aktiv Et';
+        return showToast('Kod başqa cihazda istifadə olunub!');
+      }
+
+      let usedAt = data.used_at ? new Date(data.used_at).getTime() : Date.now();
+      if (!data.is_used) {
+        await db.from('activation_codes').update({ is_used: true, device_id: deviceId, used_at: new Date().toISOString() }).eq('id', data.id);
+      }
+
+      const expiresAt = usedAt + data.days * 86400000;
+      if (Date.now() > expiresAt) {
+        btn.disabled = false; btn.textContent = 'Aktiv Et';
+        return showToast('Kodun müddəti bitib!');
+      }
+
+      localStorage.setItem('kzmvv_license', JSON.stringify({ tier: data.tier, expiresAt, code: data.code }));
+      btn.disabled = false; btn.textContent = 'Aktiv Et';
+      closeModal('codeModal');
+      applyLicenseState();
+      showToast('✓ Paket aktivləşdirildi!');
+    }
+
+    function applyLicenseState() {
+      const raw = localStorage.getItem('kzmvv_license');
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (Date.now() > data.expiresAt) {
+        localStorage.removeItem('kzmvv_license');
+        return;
+      }
+      activeTier = data.tier;
+      const daysLeft = Math.max(1, Math.ceil((data.expiresAt - Date.now()) / 86400000));
+      const names = { standard: 'STANDARD', weekly: 'HƏFTƏLİK', premium: 'PREMIUM' };
+      const badge = document.getElementById('statusBadge');
+      badge.textContent = `Aktiv: ${names[activeTier]} (${daysLeft} gün)`;
+      badge.className = 'text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-400';
+      document.getElementById('uploadSubtext').textContent = 'MP4, MOV • Hazırdır';
+
+      const unlock = { standard: ['standard'], weekly: ['standard','weekly'], premium: ['standard','weekly','premium'] };
+      ['standard','weekly','premium'].forEach(t => {
+        const b = document.getElementById('badge-' + t);
+        if (unlock[activeTier].includes(t)) {
+          b.textContent = 'Açıqdır';
+          b.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-950/70 text-emerald-400 border border-emerald-500/40 shrink-0';
+        }
+      });
+      selectedMethod = activeTier === 'premium' ? 'premium' : activeTier;
+      highlightMethodCard(selectedMethod);
+    }
+
+    function isMethodUnlocked(m) {
+      if (!activeTier) return false;
+      if (activeTier === 'premium') return true;
+      if (activeTier === 'weekly') return m === 'standard' || m === 'weekly';
+      return m === 'standard';
+    }
+
+    function highlightMethodCard(m) {
+      ['standard','weekly','premium'].forEach(id => {
+        const c = document.getElementById('card-' + id);
+        if (id === m) {
+          c.classList.add('border-red-500', 'bg-zinc-900');
+          c.classList.remove('border-zinc-800');
+        } else {
+          c.classList.remove('border-red-500', 'bg-zinc-900');
+          c.classList.add('border-zinc-800');
+        }
+      });
+    }
+
+    function handleMethodClick(m) {
+      if (!isMethodUnlocked(m)) return scrollToPackages(m);
+      selectedMethod = m;
+      highlightMethodCard(m);
+      showToast(m.toUpperCase() + ' rejimi seçildi');
+    }
+
+    function triggerFileSelect() {
+      if (!activeTier) {
+        showToast('Əvvəlcə paket aktivləşdirin');
+        return scrollToPackages('premium');
+      }
+      document.getElementById('videoInput').click();
+    }
+
+    async function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      currentFile = file;
+      sourceInfo = null;
+      const sizeMB = (file.size / 1048576).toFixed(2);
+      document.getElementById('fileNameDisplay').textContent = file.name;
+      document.getElementById('fileMetaDisplay').textContent = sizeMB + ' MB • Analiz edilir...';
+      document.getElementById('uploadPrompt').classList.add('hidden');
+      document.getElementById('fileSelectedBox').classList.remove('hidden');
+      document.getElementById('downloadContainer').classList.add('hidden');
+      document.getElementById('progressContainer').classList.add('hidden');
+      document.getElementById('sourceInfoBox').classList.add('hidden');
+
+      sourceInfo = await readVideoInfo(file);
+      if (sourceInfo) {
+        const is4K = Math.max(sourceInfo.width, sourceInfo.height) >= 2160;
+        document.getElementById('sourceInfoBox').innerHTML = `
+          <div>Resolution: <span class="text-white">${sourceInfo.width}×${sourceInfo.height} (${is4K ? '4K UHD' : '1080p'})</span></div>
+          <div>Müddət: <span class="text-white">${(sourceInfo.durationMs/1000).toFixed(1)}s</span></div>`;
+        document.getElementById('sourceInfoBox').classList.remove('hidden');
+        document.getElementById('fileMetaDisplay').textContent = `${sizeMB} MB • ${sourceInfo.width}×${sourceInfo.height}`;
+
+        if (selectedMethod === 'standard' && is4K) {
+          showToast('⚠️ Bu video 4K-dır! 4K paketinə keçməlisiniz.');
+        }
+      } else {
+        document.getElementById('fileMetaDisplay').textContent = sizeMB + ' MB';
+      }
+    }
+
+    function resetFile() {
+      currentFile = null;
+      sourceInfo = null;
+      document.getElementById('videoInput').value = '';
+      document.getElementById('uploadPrompt').classList.remove('hidden');
+      document.getElementById('fileSelectedBox').classList.add('hidden');
+    }
+
+    function readVideoInfo(file) {
+      return new Promise(resolve => {
+        const v = document.createElement('video');
+        const url = URL.createObjectURL(file);
+        const timer = setTimeout(() => { URL.revokeObjectURL(url); resolve(null); }, 5000);
+        v.preload = 'metadata';
+        v.muted = true;
+        v.onloadedmetadata = () => {
+          clearTimeout(timer);
+          URL.revokeObjectURL(url);
+          resolve({ width: v.videoWidth, height: v.videoHeight, durationMs: Math.round(v.duration * 1000) });
+        };
+        v.onerror = () => { clearTimeout(timer); URL.revokeObjectURL(url); resolve(null); };
+        v.src = url;
+      });
+    }
+
+    function decideProcessing(method, info) {
+      if (!info) return { mode: 'ok' };
+      const is4K = Math.max(info.width, info.height) >= 2160;
+      if (method === 'standard' && is4K) {
+        return { mode: 'block', message: '⚠️ Bu video 4K-dır! Standard (1080p) rejimdə emal olunmur — 4K paketinə keçməlisiniz.' };
+      }
+      return { mode: 'ok' };
+    }
+
+    async function startOptimization() {
+      if (!currentFile || !activeTier || !selectedMethod) return showToast('Paket və rejim seçin');
+
+      const decision = decideProcessing(selectedMethod, sourceInfo);
+      if (decision.mode === 'block') return showToast(decision.message);
+
+      const btn = document.getElementById('startRenderBtn');
+      const progBox = document.getElementById('progressContainer');
+      const progBar = document.getElementById('progressBar');
+      const progPct = document.getElementById('progressPercent');
+      const progLbl = document.getElementById('progressLabel');
+      const setProg = (p, label) => {
+        progBar.style.width = p + '%';
+        progPct.textContent = p + '%';
+        if (label) progLbl.textContent = label;
+      };
+
+      btn.disabled = true;
+      btn.classList.add('opacity-50');
+      progBox.classList.remove('hidden');
+      document.getElementById('downloadContainer').classList.add('hidden');
+
+      let pct = 10;
+      setProg(pct, 'Serverə yüklənir...');
+      const timer = setInterval(() => {
+        if (pct < 88) {
+          pct += Math.floor(Math.random() * 6) + 2;
+          if (pct > 88) pct = 88;
+          setProg(pct, 'HDR 10-bit + 60fps MP4Box optimizasiya...');
+        }
+      }, 900);
+
+      try {
+        const formData = new FormData();
+        formData.append('file', currentFile);
+        formData.append('mode', selectedMethod);
+
+        const response = await fetch(`${BACKEND_URL}/optimize`, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!response.ok) {
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData.error || 'Server xətası baş verdi');
+        }
+
+        const blob = await response.blob();
+        clearInterval(timer);
+        setProg(100, 'Tamamlandı!');
+
+        const url = URL.createObjectURL(blob);
+        const dl = document.getElementById('downloadLink');
+        dl.href = url;
+        dl.download = `kzmvv_${selectedMethod}_${Date.now()}.mp4`;
+        document.getElementById('patchSummaryText').textContent = 'HEVC Main 10 HLG HDR + MP4Box 60fps kilidləndi';
+
+        setTimeout(() => {
+          progBox.classList.add('hidden');
+          document.getElementById('downloadContainer').classList.remove('hidden');
+          btn.disabled = false;
+          btn.classList.remove('opacity-50');
+        }, 280);
+
+      } catch (err) {
+        clearInterval(timer);
+        console.error(err);
+        showToast(err.message || 'Serverlə əlaqə qurulmadı');
+        progBox.classList.add('hidden');
+        btn.disabled = false;
+        btn.classList.remove('opacity-50');
+      }
+    }
+
+    // Before / After Slider
+    const compareContainer = document.getElementById('compareContainer');
+    const beforeLayer = document.getElementById('beforeLayer');
+    const sliderLine = document.getElementById('sliderLine');
+    let isSliding = false;
+
+    function updateSlider(clientX) {
+      const rect = compareContainer.getBoundingClientRect();
+      let pos = ((clientX - rect.left) / rect.width) * 100;
+      pos = Math.max(5, Math.min(95, pos));
+      beforeLayer.style.width = pos + '%';
+      sliderLine.style.left = pos + '%';
+    }
+
+    compareContainer.addEventListener('pointerdown', (e) => { isSliding = true; updateSlider(e.clientX); });
+    window.addEventListener('pointermove', (e) => { if (isSliding) updateSlider(e.clientX); });
+    window.addEventListener('pointerup', () => { isSliding = false; });
+
+    applyLicenseState();
+  </script>
+</body>
+</html>
